@@ -1,0 +1,13 @@
+# Python dependencies of the pipeline (tested with the versions in brackets).
+# pyspark is NOT listed: it is provided by the Onyxia "vscode-pyspark" / "jupyter-pyspark" images (Spark 3.5).
+# Outside Onyxia: pip install "pyspark==3.5.*" (needs Java 11/17).
+duckdb>=1.1          # [2.0.1]
+boto3>=1.28          # [1.44]
+pyyaml>=6.0          # [6.0.3]
+pandas>=2.0          # [3.0.5]
+pyarrow>=14          # [26.0]
+matplotlib>=3.7      # [3.11]
+pytest>=7            # [9.1]
+reportlab>=4.0       # [5.0] PDF report
+pypdf>=4.0           # [6.17] page count check of the report
+tzdata               # time zones for evidence timestamps in slim images

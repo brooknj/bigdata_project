@@ -1,0 +1,13 @@
+# local outputs and caches (the reference copies live on S3)
+results/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+*.parquet
+# never commit credentials
+.env
+*.secret

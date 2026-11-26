@@ -1,0 +1,63 @@
+# Pipeline configuration (no secrets here: S3 credentials come from the Onyxia environment)
+
+s3:
+  project_prefix: bigdata_project       # everything lives under s3://<bucket>/bigdata_project/
+  raw: raw                              # immutable raw files, exactly as downloaded
+  metadata: metadata                    # ingestion manifest (URL, licence, sha256, size, date)
+  silver: processed/silver              # cleaned and harmonised Parquet
+  gold: processed/gold                  # final datasets answering the research question
+  quality: processed/quality            # data-quality report
+  verification: processed/verification  # independent verification outputs
+  benchmark: processed/benchmark        # measurements of alternatives
+  figures: processed/figures
+  runs: processed/runs                  # one JSON execution trace per step and run
+
+raw_size_limits_bytes: [1000000, 5000000]   # subject: total raw size between 1 Mo and 5 Mo
+
+sources:
+  cdiac_co2:
+    name: National CO2 emissions from fossil fuels and cement production, 1751-2020 (CDIAC-FF)
+    publisher: CDIAC at Appalachian State University, packaged by the Datahub "datasets" project
+    url: https://raw.githubusercontent.com/datasets/co2-fossil-by-nation/a0d67befcba0666850085281dae48a4e81dcd979/data/fossil-fuel-co2-emissions-by-nation.csv
+    landing_page: https://github.com/datasets/co2-fossil-by-nation
+    original_source: https://rieee.appstate.edu/wp-content/uploads/2024/07/nation.1751_2020.xlsx
+    license: ODC-PDDL-1.0
+    filename: fossil-fuel-co2-emissions-by-nation.csv
+    sha256: 1e986299d1f7e98b226281e54fa797bf2a97597799e294a0f717e07180119caf
+    bytes: 969077
+  wb_population:
+    name: Population, total (World Bank indicator SP.POP.TOTL), 1960-2025
+    publisher: World Bank, packaged by the Datahub "datasets" project
+    url: https://raw.githubusercontent.com/datasets/population/d4b1a4a9a17e2123baf0ef119de05bceced1ab1b/data/population.csv
+    landing_page: https://github.com/datasets/population
+    original_source: https://data.worldbank.org/indicator/SP.POP.TOTL
+    license: ODC-PDDL-1.0 (package); World Bank data CC BY 4.0
+    filename: population.csv
+    sha256: 2c697c3e668c8cb06ee467cd0d475b37b52844fdc48cb7725b79b58f18bf0b02
+    bytes: 556718
+
+analysis:
+  first_year: 1960            # World Bank population starts in 1960
+  last_year: 2020             # CDIAC series ends in 2020
+  baseline_year: 1990         # Kyoto Protocol reference year
+  target_year: 2019           # last pre-COVID year
+  covid_year: 2020
+  min_population: 1000000     # rank only countries with >= 1 M inhabitants in target_year
+  min_baseline_t_co2_per_capita: 2.0   # and >= 2 t CO2/inhabitant in baseline_year (world average 1990 ~ 4.2)
+  sensitivity_baselines: [0, 1, 2, 4]  # France's rank recomputed under several thresholds
+  carbon_to_co2: 3.664        # 44/12: tonnes of carbon -> tonnes of CO2
+  merged_share_tolerance: 0.01  # verification vs source per-capita only when merged entities < 1 % of emissions
+
+spark:
+  shuffle_partitions: 4       # default 200 is oversized for ~2 MB (see benchmark)
+
+report:                       # used by src/07_report.py and the README
+  group: GrXX                 # TODO: group number given by the teacher (e.g. Gr02)
+  authors: ["NKENGOUE Brooklyn", "RIVAT Lucien"]
+  repository: https://github.com/brooknj/bigdata_project
+  output: results/report.pdf
+
+benchmark:
+  scales: [1, 10, 100]
+  repeats: 3
+  engines: [pandas, duckdb, spark]
