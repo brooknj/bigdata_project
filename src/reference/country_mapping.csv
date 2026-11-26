@@ -1,0 +1,260 @@
+cdiac_name,iso3,entity_type,first_year,last_year,note
+AFGHANISTAN,AFG,country,1949,2020,exact name match
+ALBANIA,ALB,country,1933,2020,exact name match
+ALGERIA,DZA,country,1900,2020,exact name match
+ANDORRA,AND,country,1990,2020,exact name match
+ANGOLA,AGO,country,1950,2020,exact name match
+ANGUILLA,AIA,country,1990,2020,territory absent from World Bank population
+ANTARCTIC FISHERIES,,non_country,1970,2007,not a country (fishing fleet emissions)
+ANTIGUA & BARBUDA,ATG,country,1957,2020,name variant
+ARGENTINA,ARG,country,1887,2020,exact name match
+ARMENIA,ARM,country,1992,2020,exact name match
+ARUBA,ABW,country,1986,2020,exact name match
+AUSTRALIA,AUS,country,1851,2020,exact name match
+AUSTRIA,AUT,country,1807,2020,exact name match
+AZERBAIJAN,AZE,country,1992,2020,exact name match
+BAHAMAS,BHS,country,1950,2020,name variant
+BAHRAIN,BHR,country,1933,2020,exact name match
+BANGLADESH,BGD,country,1972,2020,exact name match
+BARBADOS,BRB,country,1928,2020,exact name match
+BELARUS,BLR,country,1992,2020,exact name match
+BELGIUM,BEL,country,1802,2020,exact name match
+BELIZE,BLZ,country,1950,2020,exact name match
+BENIN,BEN,country,1958,2020,exact name match
+BERMUDA,BMU,country,1950,2020,exact name match
+BHUTAN,BTN,country,1970,2020,exact name match
+"BONAIRE, SAINT EUSTATIUS, AND SABA",BES,country,2012,2020,territory absent from World Bank population
+BOSNIA & HERZEGOVINA,BIH,country,1992,2020,name variant
+BOTSWANA,BWA,country,1950,2020,exact name match
+BRAZIL,BRA,country,1901,2020,exact name match
+BRITISH VIRGIN ISLANDS,VGB,country,1957,2020,exact name match
+BRUNEI (DARUSSALAM),BRN,country,1930,2020,name variant
+BULGARIA,BGR,country,1879,2020,exact name match
+BURKINA FASO,BFA,country,1958,2020,exact name match
+BURUNDI,BDI,country,1962,2020,exact name match
+CAMBODIA,KHM,country,1955,2020,exact name match
+CANADA,CAN,country,1785,2020,exact name match
+CAPE VERDE,CPV,country,1950,2020,name variant (Cabo Verde)
+CAYMAN ISLANDS,CYM,country,1950,2020,exact name match
+CENTRAL AFRICAN REPUBLIC,CAF,country,1959,2020,exact name match
+CHAD,TCD,country,1959,2020,exact name match
+CHILE,CHL,country,1895,2020,exact name match
+CHINA (MAINLAND),CHN,country,1899,2020,mainland China; HKG and MAC listed separately in both sources
+CHRISTMAS ISLAND,CXR,country,1970,1983,territory absent from World Bank population
+COLOMBIA,COL,country,1921,2020,exact name match
+COMOROS,COM,country,1959,2020,exact name match
+CONGO,COG,country,1959,2020,name variant
+COOK ISLANDS,COK,country,1968,2020,territory absent from World Bank population
+COSTA RICA,CRI,country,1950,2020,exact name match
+COTE D IVOIRE,CIV,country,1958,2020,apostrophe removed in source
+CROATIA,HRV,country,1992,2020,exact name match
+CUBA,CUB,country,1941,2020,exact name match
+CURACAO,CUW,country,2012,2020,exact name match
+CYPRUS,CYP,country,1950,2020,exact name match
+CZECH REPUBLIC,CZE,country,1992,2020,name variant (Czechia)
+CZECHOSLOVAKIA,,historical,1860,1991,"dissolved 1992, no national successor series before 1992"
+DEMOCRATIC PEOPLE S REPUBLIC OF KOREA,PRK,country,1945,2020,apostrophe removed in source
+DEMOCRATIC REPUBLIC OF THE CONGO (FORMERLY ZAIRE),COD,country,1920,2020,name variant
+DEMOCRATIC REPUBLIC OF VIETNAM,,historical,1955,1969,North Vietnam 1955-1969
+DENMARK,DNK,country,1843,2020,exact name match
+DJIBOUTI,DJI,country,1950,2020,exact name match
+DOMINICA,DMA,country,1950,2020,exact name match
+DOMINICAN REPUBLIC,DOM,country,1947,2020,exact name match
+EAST & WEST PAKISTAN,,historical,1946,1971,split into PAK and BGD in 1971
+ECUADOR,ECU,country,1917,2020,exact name match
+EGYPT,EGY,country,1911,2020,name variant
+EL SALVADOR,SLV,country,1950,2020,exact name match
+EQUATORIAL GUINEA,GNQ,country,1950,2020,exact name match
+ERITREA,ERI,country,1939,2020,exact name match
+ESTONIA,EST,country,1928,2020,exact name match
+ETHIOPIA,ETH,country,1941,2020,exact name match
+FAEROE ISLANDS,FRO,country,1950,2020,spelling variant
+FALKLAND ISLANDS (MALVINAS),FLK,country,1950,2020,territory absent from World Bank population
+FEDERAL REPUBLIC OF GERMANY,DEU,merged,1945,1990,"West Germany until 1990, merged with GDR into DEU"
+FEDERATED STATES OF MICRONESIA,FSM,country,1992,2020,name variant
+FEDERATION OF MALAYA-SINGAPORE,,historical,1950,1956,1950-1956
+FIJI,FJI,country,1950,2020,exact name match
+FINLAND,FIN,country,1860,2020,exact name match
+FORMER DEMOCRATIC YEMEN,YEM,merged,1950,1990,"South Yemen until 1990, merged into YEM"
+FORMER GERMAN DEMOCRATIC REPUBLIC,DEU,merged,1945,1990,"East Germany until 1990, merged into DEU"
+FORMER PANAMA CANAL ZONE,,historical,1950,1979,1950-1979
+FORMER YEMEN,YEM,merged,1950,1990,"North Yemen until 1990, merged into YEM"
+FRANCE (INCLUDING MONACO),FRA,country,1802,2020,includes Monaco; WB population of MCO merged into FRA
+FRENCH EQUATORIAL AFRICA,,historical,1950,1958,1950-1958
+FRENCH GUIANA,FRA,merged,1950,2020,"overseas department, inside WB FRA population perimeter"
+FRENCH INDO-CHINA,,historical,1928,1954,1928-1954
+FRENCH POLYNESIA,PYF,country,1955,2020,exact name match
+FRENCH WEST AFRICA,,historical,1949,1957,1949-1957
+GABON,GAB,country,1959,2020,exact name match
+GAMBIA,GMB,country,1950,2020,name variant
+GEORGIA,GEO,country,1992,2020,exact name match
+GERMANY,DEU,country,1792,2020,exact name match
+GHANA,GHA,country,1950,2020,exact name match
+GIBRALTAR,GIB,country,1950,2020,exact name match
+GREECE,GRC,country,1867,2020,exact name match
+GREENLAND,GRL,country,1950,2020,exact name match
+GRENADA,GRD,country,1950,2020,exact name match
+GUADELOUPE,FRA,merged,1950,2020,"overseas department, inside WB FRA population perimeter"
+GUATEMALA,GTM,country,1941,2020,exact name match
+GUINEA,GIN,country,1958,2020,exact name match
+GUINEA BISSAU,GNB,country,1950,2020,hyphen removed in source
+GUYANA,GUY,country,1950,2020,exact name match
+HAITI,HTI,country,1950,2020,exact name match
+HONDURAS,HND,country,1950,2020,exact name match
+HONG KONG SPECIAL ADMINSTRATIVE REGION OF CHINA,HKG,country,1938,2020,typo in source (ADMINSTRATIVE)
+HUNGARY,HUN,country,1830,2020,exact name match
+ICELAND,ISL,country,1936,2020,exact name match
+INDIA,IND,country,1858,2020,exact name match
+INDONESIA,IDN,country,1889,2020,exact name match
+IRAQ,IRQ,country,1924,2020,exact name match
+IRELAND,IRL,country,1850,2020,exact name match
+ISLAMIC REPUBLIC OF IRAN,IRN,country,1902,2020,name variant
+ISLE OF MAN,IMN,country,2002,2020,exact name match
+ISRAEL,ISR,country,1930,2020,exact name match
+ITALY (INCLUDING SAN MARINO),ITA,country,1860,2020,includes San Marino; WB population of SMR merged into ITA
+JAMAICA,JAM,country,1950,2020,exact name match
+JAPAN,JPN,country,1950,2020,exact name match
+JAPAN (EXCLUDING THE RUYUKU ISLANDS),JPN,country,1868,1949,series until 1949
+JORDAN,JOR,country,1950,2020,exact name match
+KAZAKHSTAN,KAZ,country,1992,2020,exact name match
+KENYA,KEN,country,1950,2020,exact name match
+KIRIBATI,KIR,country,1960,2020,exact name match
+KOSOVO,XKX,country,2008,2020,exact name match
+KUWAIT,KWT,country,1946,2020,exact name match
+KUWAITI OIL FIRES,,non_country,1991,1991,"one-off event (1991), not a country"
+KYRGYZSTAN,KGZ,country,1992,2020,name variant
+LAO PEOPLE S DEMOCRATIC REPUBLIC,LAO,country,1955,2020,apostrophe removed in source
+LATVIA,LVA,country,1928,2020,exact name match
+LEBANON,LBN,country,1931,2020,exact name match
+LEEWARD ISLANDS,,historical,1950,1956,1950-1956
+LESOTHO,LSO,country,1990,2020,exact name match
+LIBERIA,LBR,country,1950,2020,exact name match
+LIBYAN ARAB JAMAHIRIYAH,LBY,country,1950,2020,former official name
+LIECHTENSTEIN,LIE,country,1990,2020,exact name match
+LITHUANIA,LTU,country,1992,2020,exact name match
+LUXEMBOURG,LUX,country,1945,2020,exact name match
+MACAU SPECIAL ADMINSTRATIVE REGION OF CHINA,MAC,country,1950,2020,typo in source (ADMINSTRATIVE)
+MACEDONIA,MKD,country,1992,2020,former name (North Macedonia)
+MADAGASCAR,MDG,country,1933,2020,exact name match
+MALAWI,MWI,country,1964,2020,exact name match
+MALAYSIA,MYS,country,1970,2020,exact name match
+MALDIVES,MDV,country,1970,2020,exact name match
+MALI,MLI,country,1959,2020,exact name match
+MALTA,MLT,country,1950,2020,exact name match
+MARSHALL ISLANDS,MHL,country,1992,2020,exact name match
+MARTINIQUE,FRA,merged,1950,2020,"overseas department, inside WB FRA population perimeter"
+MAURITANIA,MRT,country,1959,2020,exact name match
+MAURITIUS,MUS,country,1950,2020,exact name match
+MAYOTTE,FRA,merged,1990,2010,"overseas department, inside WB FRA population perimeter"
+MEXICO,MEX,country,1891,2020,exact name match
+MONGOLIA,MNG,country,1950,2020,exact name match
+MONTENEGRO,MNE,country,2006,2020,exact name match
+MONTSERRAT,MSR,country,1957,2020,territory absent from World Bank population
+MOROCCO,MAR,country,1928,2020,exact name match
+MOZAMBIQUE,MOZ,country,1927,2020,exact name match
+MYANMAR (FORMERLY BURMA),MMR,country,1928,2020,name variant
+NAMIBIA,NAM,country,1991,2020,exact name match
+NAURU,NRU,country,1964,2020,"World Bank file names it ""Naoero"""
+NEPAL,NPL,country,1950,2020,exact name match
+NETHERLAND ANTILLES,,historical,1986,2011,dissolved 2010
+NETHERLAND ANTILLES AND ARUBA,,historical,1926,1985,until 1985
+NETHERLANDS,NLD,country,1846,2020,exact name match
+NEW CALEDONIA,NCL,country,1950,2020,exact name match
+NEW ZEALAND,NZL,country,1878,2020,exact name match
+NICARAGUA,NIC,country,1942,2020,exact name match
+NIGER,NER,country,1958,2020,exact name match
+NIGERIA,NGA,country,1915,2020,exact name match
+NIUE,NIU,country,1970,2020,territory absent from World Bank population
+NORWAY,NOR,country,1829,2020,exact name match
+OCCUPIED PALESTINIAN TERRITORY,PSE,country,1990,2020,name variant (West Bank and Gaza)
+OMAN,OMN,country,1964,2020,exact name match
+PACIFIC ISLANDS (PALAU),PLW,country,1955,1991,series until 1991
+PAKISTAN,PAK,country,1972,2020,exact name match
+PALAU,PLW,country,1992,2020,exact name match
+PANAMA,PAN,country,1948,2020,exact name match
+PAPUA NEW GUINEA,PNG,country,1950,2020,exact name match
+PARAGUAY,PRY,country,1950,2020,exact name match
+PENINSULAR MALAYSIA,MYS,merged,1890,1969,"until 1969, merged into MYS"
+PERU,PER,country,1884,2020,exact name match
+PHILIPPINES,PHL,country,1907,2020,exact name match
+PLURINATIONAL STATE OF BOLIVIA,BOL,country,1928,2020,name variant
+POLAND,POL,country,1800,2020,exact name match
+PORTUGAL,PRT,country,1870,2020,exact name match
+PUERTO RICO,PRI,country,1920,1920,single year (1920)
+QATAR,QAT,country,1949,2020,exact name match
+REPUBLIC OF CAMEROON,CMR,country,1950,2020,name variant
+REPUBLIC OF KOREA,KOR,country,1945,2020,name variant
+REPUBLIC OF MOLDOVA,MDA,country,1992,2020,name variant
+REPUBLIC OF SOUTH SUDAN,SSD,country,2012,2020,from 2012
+REPUBLIC OF SOUTH VIETNAM,,historical,1955,1969,1955-1969
+REPUBLIC OF SUDAN,SDN,country,2012,2020,from 2012 (after South Sudan split)
+REUNION,FRA,merged,1950,2020,"overseas department, inside WB FRA population perimeter"
+RHODESIA-NYASALAND,,historical,1950,1963,1950-1963
+ROMANIA,ROU,country,1857,2020,exact name match
+RUSSIAN FEDERATION,RUS,country,1992,2020,exact name match
+RWANDA,RWA,country,1962,2020,exact name match
+RWANDA-URUNDI,,historical,1950,1961,1950-1961
+RYUKYU ISLANDS,JPN,merged,1950,1972,"1950-1972, merged into JPN"
+SABAH,MYS,merged,1950,1969,"until 1969, merged into MYS"
+SAINT HELENA,SHN,country,1950,2020,territory absent from World Bank population
+SAINT LUCIA,LCA,country,1950,2020,name variant
+SAINT MARTIN (DUTCH PORTION),SXM,country,2012,2020,name variant (Sint Maarten)
+SAMOA,WSM,country,1950,2020,exact name match
+SAO TOME & PRINCIPE,STP,country,1950,2020,name variant
+SARAWAK,MYS,merged,1924,1969,"until 1969, merged into MYS"
+SAUDI ARABIA,SAU,country,1935,2020,exact name match
+SENEGAL,SEN,country,1958,2020,exact name match
+SERBIA,SRB,country,2006,2020,exact name match
+SEYCHELLES,SYC,country,1950,2020,exact name match
+SIERRA LEONE,SLE,country,1950,2020,exact name match
+SINGAPORE,SGP,country,1957,2020,exact name match
+SLOVAKIA,SVK,country,1992,2020,name variant
+SLOVENIA,SVN,country,1992,2020,exact name match
+SOLOMON ISLANDS,SLB,country,1950,2020,exact name match
+SOMALIA,SOM,country,1950,2020,name variant
+SOUTH AFRICA,ZAF,country,1884,2020,exact name match
+SPAIN,ESP,country,1830,2020,exact name match
+SRI LANKA,LKA,country,1950,2020,exact name match
+ST. KITTS-NEVIS,KNA,country,1981,2020,name variant
+ST. KITTS-NEVIS-ANGUILLA,,historical,1957,1980,until 1980
+ST. PIERRE & MIQUELON,SPM,country,1950,2020,territory absent from World Bank population
+ST. VINCENT & THE GRENADINES,VCT,country,1950,2020,name variant
+SUDAN,SDN,country,1950,2011,exact name match
+SURINAME,SUR,country,1950,2020,exact name match
+SWAZILAND,SWZ,country,1950,2020,former name (Eswatini)
+SWEDEN,SWE,country,1834,2020,exact name match
+SWITZERLAND,CHE,country,1858,2020,exact name match
+SYRIAN ARAB REPUBLIC,SYR,country,1931,2020,exact name match
+TAIWAN,TWN,country,1896,2020,absent from World Bank population
+TAJIKISTAN,TJK,country,1992,2020,exact name match
+TANGANYIKA,TZA,merged,1950,1969,"until 1969, merged into TZA"
+THAILAND,THA,country,1931,2020,exact name match
+TIMOR-LESTE (FORMERLY EAST TIMOR),TLS,country,2002,2020,name variant
+TOGO,TGO,country,1950,2020,exact name match
+TONGA,TON,country,1950,2020,exact name match
+TRINIDAD AND TOBAGO,TTO,country,1908,2020,exact name match
+TUNISIA,TUN,country,1916,2020,exact name match
+TURKEY,TUR,country,1865,2020,former name (Turkiye)
+TURKMENISTAN,TKM,country,1992,2020,exact name match
+TURKS AND CAICOS ISLANDS,TCA,country,1970,2020,exact name match
+TUVALU,TUV,country,1990,2020,exact name match
+UGANDA,UGA,country,1950,2020,exact name match
+UKRAINE,UKR,country,1992,2020,exact name match
+UNITED ARAB EMIRATES,ARE,country,1950,2020,exact name match
+UNITED KINGDOM,GBR,country,1751,2020,exact name match
+UNITED KOREA,,historical,1905,1944,until 1944
+UNITED REPUBLIC OF TANZANIA,TZA,country,1970,2020,from 1970
+UNITED STATES OF AMERICA,USA,country,1800,2020,name variant
+URUGUAY,URY,country,1932,2020,exact name match
+USSR,,historical,1830,1991,"dissolved 1991, no national successor series before 1992"
+UZBEKISTAN,UZB,country,1992,2020,exact name match
+VANUATU,VUT,country,1950,2020,exact name match
+VENEZUELA,VEN,country,1904,2020,name variant
+VIET NAM,VNM,country,1892,2020,exact name match
+WALLIS AND FUTUNA ISLANDS,WLF,country,1990,2020,territory absent from World Bank population
+YEMEN,YEM,country,1991,2020,from 1991
+YUGOSLAVIA (FORMER SOCIALIST FEDERAL REPUBLIC),,historical,1880,1991,dissolved 1991-1992
+YUGOSLAVIA (MONTENEGRO & SERBIA),,historical,1992,2005,"1992-2005, split into SRB and MNE"
+ZAMBIA,ZMB,country,1964,2020,exact name match
+ZANZIBAR,TZA,merged,1950,1969,"until 1969, merged into TZA"
+ZIMBABWE,ZWE,country,1903,2020,exact name match
