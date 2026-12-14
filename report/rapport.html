@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 16mm 17mm 15mm 17mm; }
+body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 11pt; line-height: 1.32; color:#111; }
+h1 { font-size: 15pt; margin: 0 0 2px; }
+h2 { font-size: 12pt; margin: 11px 0 4px; border-bottom: 1px solid #999; }
+p { margin: 3px 0 5px; text-align: justify; }
+.meta { font-size: 10pt; color:#333; margin-bottom: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4px 0 6px; }
+th, td { border: 1px solid #bbb; padding: 2px 5px; text-align: left; }
+th { background: #eee; }
+td.n { text-align: right; }
+.todo { background: #fff3a0; }
+.flow { display:flex; align-items:center; justify-content:space-between; font-size:9pt; margin:6px 0; }
+.flow div.b { border:1.3px solid #333; border-radius:4px; padding:4px 6px; text-align:center; width:19%; }
+.flow span { font-size:13pt; }
+img { width: 100%; }
+ul { margin: 2px 0 5px 18px; padding:0; } li { margin: 1px 0; }
+code { font-family: "Liberation Mono", monospace; font-size: 9pt; }
+.cap { font-size: 9pt; color:#333; text-align:center; margin-top:0; }
+</style></head><body>
+
+<h1>Ecosystème Big Data II : attaque ou défense, qu'est-ce qui sépare les équipes NBA ?</h1>
+<div class="meta">NKENGOUE Brooklyn, RIVAT Lucien (ING5 APP Data &amp; IA, Gr02) · Dépôt Git : https://github.com/brooknj/bigdata_project</div>
+
+<h2>1. Problématique et données</h2>
+<p>Depuis 2014 et l'arrivée du <i>player tracking</i>, on entend souvent que la NBA est devenue une ligue d'attaquants. Nous avons voulu le vérifier avec une question simple : <b>sur les saisons 2014 à 2022, les écarts entre équipes en saison régulière viennent-ils plutôt de l'impact offensif ou défensif de leurs joueurs ?</b> Nous mesurons pour chaque saison la dispersion des notes offensives et défensives des 30 équipes, et leur corrélation avec les victoires produites.</p>
+<p>Nous utilisons les fichiers <i>modern</i> de la métrique RAPTOR publiés par FiveThirtyEight (GitHub <code>fivethirtyeight/data/nba-raptor</code>, licence CC BY 4.0). RAPTOR estime, en points pour 100 possessions, ce qu'un joueur apporte par rapport à un joueur moyen, en combinant statistiques de match et plus/minus. Le jeu n'avait pas été utilisé dans les modules et tient dans la limite imposée :</p>
+<table>
+<tr><th>Fichier</th><th>Granularité</th><th class="n">Lignes</th><th class="n">Taille</th><th>Colonnes utiles</th></tr>
+<tr><td>modern_RAPTOR_by_player.csv</td><td>joueur × saison</td><td class="n">4 685</td><td class="n">1,23 Mo</td><td rowspan="2">player_id, season, season_type (RS/PO), team, poss, mp, raptor_offense / defense / total, war_reg_season, war_playoffs, war_total (21 et 23 colonnes au total)</td></tr>
+<tr><td>modern_RAPTOR_by_team.csv</td><td>joueur × équipe × saison × type</td><td class="n">7 289</td><td class="n">1,92 Mo</td></tr>
+<tr><td colspan="3"><b>Total brut</b></td><td class="n"><b>3,15 Mo</b></td><td>Téléchargé le 12/12/2026, empreintes SHA-256 stockées avec les fichiers</td></tr>
+</table>
+
+<h2>2. Chaîne de traitement et choix techniques</h2>
+<div class="flow">
+ <div class="b"><b>GitHub</b><br>2 CSV bruts</div><span>→</span>
+ <div class="b"><b>01_ingest.sh</b><br>contrôle 1-5 Mo, SHA-256, <code>mc cp</code></div><span>→</span>
+ <div class="b"><b>S3 Onyxia</b><br><code>raw/</code></div><span>→</span>
+ <div class="b"><b>02_pipeline.py</b><br>DuckDB + SQL : audit, nettoyage, agrégats</div><span>→</span>
+ <div class="b"><b>S3 Onyxia</b><br><code>processed/</code> Parquet<br><code>quality/</code></div>
+</div>
+<p class="cap">Figure 1 : pipeline. <code>03_verify.py</code> (Polars) et <code>04_benchmark.py</code> relisent ensuite <code>raw/</code> et <code>processed/</code> sur S3.</p>
+<p>Tout tourne dans un service VSCode-python d'Onyxia. DuckDB lit les CSV directement sur S3 via l'extension <code>httpfs</code>, avec les identifiants temporaires injectés par Onyxia, et réécrit les résultats en Parquet sur S3. Les transformations sont écrites en SQL (<code>src/sql/</code>) pour rester lisibles et rejouables. Le jeu final <code>team_season_impact</code> compte une ligne par équipe et par saison régulière (270 lignes) : note offensive, défensive et nette de l'équipe (moyenne des RAPTOR des joueurs pondérée par les possessions, × 5 joueurs sur le terrain) et somme des WAR. <code>season_summary</code> en déduit, par saison, les écarts-types et les corrélations avec le WAR.</p>
+<p><b>Alternatives écartées, d'après nos mesures</b> (même agrégation, médiane de 5 exécutions, service VSCode-python d'Onyxia, 12/12/2026) :</p>
+<table>
+<tr><th>Comparaison</th><th class="n">Temps</th><th>Conclusion</th></tr>
+<tr><td>DuckDB sur CSV brut (S3)</td><td class="n">147,5 ms</td><td rowspan="2">Parquet 6,6× plus rapide à relire et 4,7× plus léger (1,92 Mo → 0,41 Mo). Le CSV reste cantonné à la zone brute.</td></tr>
+<tr><td>DuckDB sur Parquet (S3)</td><td class="n">22,3 ms</td></tr>
+<tr><td>pandas (CSV local)</td><td class="n">33,5 ms</td><td rowspan="3">Sur du CSV, DuckDB est le plus lent (il analyse le fichier pour deviner le schéma), Polars le plus rapide. À 3 Mo, l'écart reste de l'ordre de 0,1 s. Nous gardons DuckDB pour le traitement : il lit et écrit S3 nativement, le SQL se versionne facilement, et il ne relit ensuite que du Parquet. Polars sert de moteur indépendant pour la vérification.</td></tr>
+<tr><td>Polars (CSV local)</td><td class="n">28,6 ms</td></tr>
+<tr><td>DuckDB (CSV local)</td><td class="n">142,9 ms</td></tr>
+</table>
+<p>Nous avons aussi envisagé Trino et Spark. Pour 3 Mo, déployer un coordinateur et des workers coûte bien plus cher que le calcul lui-même. Ces outils ne se justifient qu'à plus grande échelle (section 5).</p>
+
+<h2>3. Qualité des données</h2>
+<p>Le script audite le fichier brut avant nettoyage et écrit les comptages dans <code>quality/quality_report.csv</code>. Sur les 7 289 lignes du fichier par équipe :</p>
+<table>
+<tr><th>Problème</th><th class="n">Lignes</th><th>Exemple réel</th><th>Traitement</th></tr>
+<tr><td>Temps de jeu nul (mp = 0, 1 possession)</td><td class="n">6</td><td>Alize Johnson, IND, playoffs 2020 : RAPTOR total de +103,7</td><td>Supprimées (R1)</td></tr>
+<tr><td>Notes manquantes (NULL)</td><td class="n">2</td><td>Malik Newman, CLE 2020, 8 possessions, aucune note</td><td>Supprimées (R2)</td></tr>
+<tr><td>Faible échantillon (&lt; 100 possessions)</td><td class="n">1 096</td><td>Valeurs extrêmes : 204 lignes au-delà de ±20 pts</td><td>Gardées mais marquées <code>low_sample</code> : leur poids est négligeable dans la moyenne pondérée</td></tr>
+<tr><td>Un même joueur sous plusieurs noms</td><td class="n">8 id</td><td>Enes Kanter / Enes Freedom, PJ / P.J. Tucker</td><td>Nom le plus récent par <code>player_id</code> (R4), jointures sur l'identifiant</td></tr>
+<tr><td>Doublons de clé</td><td class="n">0</td><td>clé joueur, saison, type, équipe</td><td>Contrôlé, rien à faire</td></tr>
+</table>
+<p>Une ligne cumule les deux défauts (Tyson Chandler, HOU, playoffs 2020) : après nettoyage, il reste 7 282 lignes. La saison 2020 (raccourcie, avec la bulle d’Orlando) est conservée mais mentionnée dans les limites.</p>
+
+<h2>4. Résultats</h2>
+<img src="fig_results.png">
+<p class="cap">Figure 2 : à gauche, écart-type des notes d'équipe par saison ; à droite, notes offensive et défensive face au WAR (270 équipes-saisons).</p>
+<table>
+<tr><th>Saison</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th></tr>
+<tr><td>σ attaque / σ défense</td><td>3,71 / 3,38</td><td>4,24 / 3,12</td><td>3,62 / 3,33</td><td>3,75 / 2,79</td><td>3,65 / 2,95</td><td>3,38 / 3,41</td><td>3,31 / 3,63</td><td>4,37 / 2,78</td><td>3,63 / 3,22</td></tr>
+<tr><td>r(attaque, WAR) / r(défense, WAR)</td><td>0,87 / 0,84</td><td>0,89 / 0,79</td><td>0,91 / 0,89</td><td>0,86 / 0,72</td><td>0,87 / 0,79</td><td>0,87 / 0,87</td><td>0,87 / 0,87</td><td>0,91 / 0,75</td><td>0,89 / 0,86</td></tr>
+</table>
+<p><b>Réponse :</b> sur 7 saisons sur 9, les équipes sont plus éloignées les unes des autres en attaque qu'en défense, et la note offensive suit de plus près le WAR. L'attaque est donc ce qui différencie le plus les équipes. En revanche, nous ne voyons <b>aucune tendance croissante</b> sur la période : les pics de 2015 et 2021 sont isolés, et la défense fait jeu égal en 2019 et 2020. San Antonio 2016 illustre bien le point : meilleure note nette de la saison, mais construite sur la défense (+8,8), alors que les Warriors (73 victoires) dominent par l'attaque (+9,2).</p>
+<p><b>Vérification indépendante</b> (<code>03_verify.py</code>, preuve 04) : (V1) Polars recalcule les 270 lignes depuis le CSV brut, avec un écart maximal de 3×10<sup>-15</sup> ; (V2) la somme des WAR par équipe correspond au WAR du fichier joueurs pour les 4 685 joueurs-saisons (0 écart) ; (V3) l'équipe au WAR le plus élevé est aussi celle qui a le meilleur bilan de la saison régulière (source : Basketball-Reference) dans <b>8 saisons sur 9</b>. Seule exception, 2022 : Boston arrive en tête au WAR, alors que Phoenix a fini avec le meilleur bilan (64-18).</p>
+<p><b>Limites :</b> RAPTOR est un modèle, pas une mesure directe, et sa composante défensive est réputée plus bruitée. Le WAR est calculé à partir de RAPTOR, donc les corrélations ne sont pas indépendantes par construction : c'est l'écart entre attaque et défense qui porte l'information, pas leur niveau. Neuf saisons restent une série courte pour parler de tendance.</p>
+
+<h2>5. Et avec un jeu de données 100 fois plus gros ?</h2>
+<p>À 100× (environ 315 Mo de CSV, 730 000 lignes, par exemple les données match par match), DuckDB tiendrait encore sur un seul pod : environ 65 Mo en Parquet d'après notre ratio de 4,7. Il faudrait en revanche partitionner le Parquet par saison et ne plus réécrire toute la zone <code>processed/</code> à chaque exécution. Au-delà de la mémoire d'un pod, ou si plusieurs personnes devaient interroger les données en même temps, nous passerions à des tables Iceberg (catalogue Polaris) interrogées avec Trino, ou à Spark pour les transformations lourdes. Le SQL de <code>src/sql/</code> se transposerait presque tel quel.</p>
+
+<h2>Preuves (dossier <code>evidence/</code> du dépôt)</h2>
+<p style="font-size:9.5pt">Chaque capture montre le namespace Onyxia <code>user-b-nkengoue-ece</code> et l'horodatage (UTC). 01 <code>01_ingest.sh</code> : contrôle de taille et envoi sur S3 · 02 contenu du bucket (<code>raw/</code>, <code>processed/</code>, <code>quality/</code>) · 03 <code>02_pipeline.py</code> : rapport qualité et résumé par saison · 04 <code>03_verify.py</code> · 05 <code>04_benchmark.py</code>.</p>
+
+<div style="page-break-before:always"></div>
+<h2>Annexe : preuves d'exécution (namespace Onyxia <code>user-b-nkengoue-ece</code>, horodatage UTC)</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<figure style="margin:0"><img src="evidence_crops/01_ingest_s3_upload.jpg"><figcaption class="cap">01 Ingestion et envoi sur S3</figcaption></figure>
+<figure style="margin:0"><img src="evidence_crops/02_s3_bucket_contents.jpg"><figcaption class="cap">02 Bucket : raw, processed, quality</figcaption></figure>
+<figure style="margin:0"><img src="evidence_crops/03_pipeline_duckdb.jpg"><figcaption class="cap">03 Pipeline DuckDB et rapport qualité</figcaption></figure>
+<figure style="margin:0"><img src="evidence_crops/04_verification_polars.jpg"><figcaption class="cap">04 Vérification indépendante (Polars)</figcaption></figure>
+<figure style="margin:0"><img src="evidence_crops/05_benchmark.jpg"><figcaption class="cap">05 Mesures de performance</figcaption></figure>
+</div>
+</body></html>

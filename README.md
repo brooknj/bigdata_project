@@ -1,44 +1,41 @@
-# CO2 fossile par habitant, 1990-2019 : pipeline Spark de bout en bout sur Onyxia
+# Big Data project : impact offensif vs défensif en NBA (2014-2022)
 
-**Auteurs :** NKENGOUE Brooklyn ; RIVAT Lucien (groupe GrXX)
+**Auteurs** : NKENGOUE Brooklyn, RIVAT Lucien (ING5 APP Data & IA)
 
 ## Prérequis
-- Service Onyxia **vscode-pyspark** ou **jupyter-pyspark** (Spark 3.5, Java et identifiants S3 fournis). Pour `make k8s-verify`, activer le rôle **admin** dans l'onglet *Kubernetes* du service.
-- `make setup` (paquets Python de `requirements.txt`), `kubectl`, accès sortant à GitHub et PyPI.
+- Un service Onyxia **VSCode-python** ou **Jupyter-python** (Python ≥ 3.10, AWS CLI et variables `AWS_*` injectées par Onyxia)
+- Paquets : `pip install -r src/requirements.txt` (duckdb, pandas, polars, pyarrow, matplotlib)
 
-## Jeu de données
-| | Émissions de CO2 | Population |
-|---|---|---|
-| Nom | CDIAC-FF, émissions nationales de CO2 (combustibles fossiles et ciment), 1751-2020 | Banque mondiale, population totale (SP.POP.TOTL), 1960-2025 |
-| URL | https://github.com/datasets/co2-fossil-by-nation (commit `a0d67be`) | https://github.com/datasets/population (commit `d4b1a4a`) |
-| Licence | ODC-PDDL-1.0 | ODC-PDDL-1.0 (données Banque mondiale sous CC BY 4.0) |
-| Date de téléchargement | AAAA-MM-JJ | AAAA-MM-JJ |
-| Taille | 969 077 octets | 556 718 octets |
-
-Taille brute totale : **1 525 795 octets (1,53 Mo)**. Les URL exactes des fichiers et leurs empreintes SHA-256 sont dans `config.yaml`.
+## Dataset
+| | |
+|---|---|
+| Nom | FiveThirtyEight NBA RAPTOR, fichiers *modern* (`modern_RAPTOR_by_player.csv`, `modern_RAPTOR_by_team.csv`) |
+| URL | https://github.com/fivethirtyeight/data/tree/master/nba-raptor |
+| Licence | CC BY 4.0 |
+| Date de téléchargement | 2026-12-12 (fichier `DOWNLOADED_AT` dans `raw/`) |
+| Taille | 3,15 Mo au total (1,23 Mo + 1,92 Mo), 4 685 + 7 289 lignes |
 
 ## Problématique
-Entre 1990 (année de référence du protocole de Kyoto) et 2019 (dernière année avant la COVID-19), quels pays ont le plus réduit leurs émissions de CO2 fossile par habitant, et quel est le rang de la France ? La réponse joint deux fichiers bruts publics sur un code pays harmonisé. Elle est vérifiée de façon indépendante par un second moteur et par comparaison avec les valeurs par habitant publiées par la source.
+Dans la NBA « moderne » (saisons 2014 à 2022), les écarts de niveau entre équipes en saison régulière viennent-ils plutôt de l'attaque ou de la défense de leurs joueurs ? On compare, saison par saison, la dispersion des notes offensives et défensives des 30 équipes et leur corrélation avec les victoires produites (WAR).
 
 ## Chemins S3
-Bucket : l'identifiant Onyxia de l'utilisateur (`s3://<bucket>/`, déduit du namespace `user-<bucket>` ou fixé par `S3_BUCKET`).
-- Données brutes : `bigdata_project/raw/cdiac_co2/`, `bigdata_project/raw/wb_population/` ; manifeste dans `bigdata_project/metadata/`
-- Données traitées : `bigdata_project/processed/{silver,quality,gold,verification,benchmark,figures,runs}/`
+- Bucket : `user-b-nkengoue-ece` (namespace Onyxia `user-b-nkengoue-ece`)
+- Données brutes : `s3://user-b-nkengoue-ece/bigdata_project/raw/`
+- Données traitées : `s3://user-b-nkengoue-ece/bigdata_project/processed/` (`team_stints`, `team_season_impact`, `season_summary` en Parquet)
+- Rapport qualité : `s3://user-b-nkengoue-ece/bigdata_project/quality/quality_report.csv`
 
 ## Reproduction
 ```bash
 git clone https://github.com/brooknj/bigdata_project.git && cd bigdata_project
-make setup         # installe les dépendances Python
-make check         # accès S3, bucket, bibliothèques, outils
-make all           # 01 ingestion -> 02 transformation (Spark) -> 03 agrégation (Spark) -> 04 vérification (DuckDB) -> tests -> figure
-make k8s-verify    # étape 04 et tests rejoués dans un pod Kubernetes séparé (k8s/job-verify.yaml)
-make benchmark     # pandas, DuckDB et Spark à x1, x10, x100, plus CSV contre Parquet (environ 5 min)
-make report        # rapport PDF de 4 pages généré depuis les sorties S3 -> results/report.pdf
-make s3-ls         # liste les objets bruts et traités avec leur taille
+export S3_BUCKET=<bucket>          # votre bucket Onyxia
+bash src/run_all.sh                # ou étape par étape :
+pip install -r src/requirements.txt
+bash src/01_ingest.sh              # téléchargement, contrôle 1-5 Mo, envoi sur S3
+python src/02_pipeline.py          # nettoyage + jeux finaux en Parquet sur S3
+python src/03_verify.py            # vérification indépendante (Polars + source externe)
+python src/04_benchmark.py         # mesures CSV/Parquet et DuckDB/pandas/Polars
+python src/05_figures.py           # figure du rapport
 ```
-**Méthodes de relance**
-- Chaque étape est idempotente : elle écrase des chemins fixes, on peut donc relancer une étape seule (`make transform`, `make verify`...).
-- `make reset CONFIRM=yes` supprime uniquement `processed/`. `raw/` n'est jamais modifié.
-- Erreur 403 ou `ExpiredToken` : les identifiants S3 d'Onyxia ont expiré. Relancer le service, puis `make k8s-secret`.
-- Si le connecteur Hadoop S3A est absent, Spark bascule sur une copie via boto3. Le mode utilisé est écrit dans les logs.
-- Pour lancer les exécuteurs Spark comme pods Kubernetes : `SPARK_MASTER=cluster-defaults make transform`.
+- **Relancer** : chaque étape est idempotente (écrasement des fichiers S3), on peut relancer n'importe laquelle seule.
+- **Hors cluster** : `LOCAL_ROOT=./local` remplace S3 par un dossier local (copier les deux CSV dans `./local/raw/`).
+- `03_verify.py` renvoie un code de sortie ≠ 0 si un contrôle échoue.
