@@ -31,27 +31,27 @@ code { font-family: "Liberation Mono", monospace; font-size: 9pt; }
 <tr><th>Fichier</th><th>Granularité</th><th class="n">Lignes</th><th class="n">Taille</th><th>Colonnes utiles</th></tr>
 <tr><td>modern_RAPTOR_by_player.csv</td><td>joueur × saison</td><td class="n">4 685</td><td class="n">1,23 Mo</td><td rowspan="2">player_id, season, season_type (RS/PO), team, poss, mp, raptor_offense / defense / total, war_reg_season, war_playoffs, war_total (21 et 23 colonnes au total)</td></tr>
 <tr><td>modern_RAPTOR_by_team.csv</td><td>joueur × équipe × saison × type</td><td class="n">7 289</td><td class="n">1,92 Mo</td></tr>
-<tr><td colspan="3"><b>Total brut</b></td><td class="n"><b>3,15 Mo</b></td><td>Téléchargé le 12/12/2026, empreintes SHA-256 stockées avec les fichiers</td></tr>
+<tr><td colspan="3"><b>Total brut</b></td><td class="n"><b>3,15 Mo</b></td><td>Téléchargé le 15/12/2026, empreintes SHA-256 stockées avec les fichiers</td></tr>
 </table>
 
 <h2>2. Chaîne de traitement et choix techniques</h2>
 <div class="flow">
  <div class="b"><b>GitHub</b><br>2 CSV bruts</div><span>→</span>
- <div class="b"><b>01_ingest.sh</b><br>contrôle 1-5 Mo, SHA-256, <code>mc cp</code></div><span>→</span>
+ <div class="b"><b>01_ingest.sh</b><br>contrôle 1-5 Mo, SHA-256, <code>aws s3 cp</code></div><span>→</span>
  <div class="b"><b>S3 Onyxia</b><br><code>raw/</code></div><span>→</span>
  <div class="b"><b>02_pipeline.py</b><br>DuckDB + SQL : audit, nettoyage, agrégats</div><span>→</span>
  <div class="b"><b>S3 Onyxia</b><br><code>processed/</code> Parquet<br><code>quality/</code></div>
 </div>
 <p class="cap">Figure 1 : pipeline. <code>03_verify.py</code> (Polars) et <code>04_benchmark.py</code> relisent ensuite <code>raw/</code> et <code>processed/</code> sur S3.</p>
 <p>Tout tourne dans un service VSCode-python d'Onyxia. DuckDB lit les CSV directement sur S3 via l'extension <code>httpfs</code>, avec les identifiants temporaires injectés par Onyxia, et réécrit les résultats en Parquet sur S3. Les transformations sont écrites en SQL (<code>src/sql/</code>) pour rester lisibles et rejouables. Le jeu final <code>team_season_impact</code> compte une ligne par équipe et par saison régulière (270 lignes) : note offensive, défensive et nette de l'équipe (moyenne des RAPTOR des joueurs pondérée par les possessions, × 5 joueurs sur le terrain) et somme des WAR. <code>season_summary</code> en déduit, par saison, les écarts-types et les corrélations avec le WAR.</p>
-<p><b>Alternatives écartées, d'après nos mesures</b> (même agrégation, médiane de 5 exécutions, service VSCode-python d'Onyxia, 12/12/2026) :</p>
+<p><b>Alternatives écartées, d'après nos mesures</b> (même agrégation, médiane de 5 exécutions, service VSCode-python d'Onyxia, 15/12/2026) :</p>
 <table>
 <tr><th>Comparaison</th><th class="n">Temps</th><th>Conclusion</th></tr>
-<tr><td>DuckDB sur CSV brut (S3)</td><td class="n">147,5 ms</td><td rowspan="2">Parquet 6,6× plus rapide à relire et 4,7× plus léger (1,92 Mo → 0,41 Mo). Le CSV reste cantonné à la zone brute.</td></tr>
-<tr><td>DuckDB sur Parquet (S3)</td><td class="n">22,3 ms</td></tr>
-<tr><td>pandas (CSV local)</td><td class="n">33,5 ms</td><td rowspan="3">Sur du CSV, DuckDB est le plus lent (il analyse le fichier pour deviner le schéma), Polars le plus rapide. À 3 Mo, l'écart reste de l'ordre de 0,1 s. Nous gardons DuckDB pour le traitement : il lit et écrit S3 nativement, le SQL se versionne facilement, et il ne relit ensuite que du Parquet. Polars sert de moteur indépendant pour la vérification.</td></tr>
-<tr><td>Polars (CSV local)</td><td class="n">28,6 ms</td></tr>
-<tr><td>DuckDB (CSV local)</td><td class="n">142,9 ms</td></tr>
+<tr><td>DuckDB sur CSV brut (S3)</td><td class="n">144,3 ms</td><td rowspan="2">Parquet 6,6× plus rapide à relire et 4,7× plus léger (1,92 Mo → 0,41 Mo). Le CSV reste cantonné à la zone brute.</td></tr>
+<tr><td>DuckDB sur Parquet (S3)</td><td class="n">21,7 ms</td></tr>
+<tr><td>pandas (CSV local)</td><td class="n">43,2 ms</td><td rowspan="3">Sur du CSV, DuckDB est le plus lent (il analyse le fichier pour deviner le schéma), Polars le plus rapide. À 3 Mo, l'écart reste de l'ordre de 0,1 s. Nous gardons DuckDB pour le traitement : il lit et écrit S3 nativement, le SQL se versionne facilement, et il ne relit ensuite que du Parquet. Polars sert de moteur indépendant pour la vérification.</td></tr>
+<tr><td>Polars (CSV local)</td><td class="n">28,7 ms</td></tr>
+<tr><td>DuckDB (CSV local)</td><td class="n">145,6 ms</td></tr>
 </table>
 <p>Nous avons aussi envisagé Trino et Spark. Pour 3 Mo, déployer un coordinateur et des workers coûte bien plus cher que le calcul lui-même. Ces outils ne se justifient qu'à plus grande échelle (section 5).</p>
 
@@ -88,10 +88,10 @@ code { font-family: "Liberation Mono", monospace; font-size: 9pt; }
 <div style="page-break-before:always"></div>
 <h2>Annexe : preuves d'exécution (namespace Onyxia <code>user-b-nkengoue-ece</code>, horodatage UTC)</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-<figure style="margin:0"><img src="evidence_crops/01_ingest_s3_upload.jpg"><figcaption class="cap">01 Ingestion et envoi sur S3</figcaption></figure>
-<figure style="margin:0"><img src="evidence_crops/02_s3_bucket_contents.jpg"><figcaption class="cap">02 Bucket : raw, processed, quality</figcaption></figure>
-<figure style="margin:0"><img src="evidence_crops/03_pipeline_duckdb.jpg"><figcaption class="cap">03 Pipeline DuckDB et rapport qualité</figcaption></figure>
-<figure style="margin:0"><img src="evidence_crops/04_verification_polars.jpg"><figcaption class="cap">04 Vérification indépendante (Polars)</figcaption></figure>
-<figure style="margin:0"><img src="evidence_crops/05_benchmark.jpg"><figcaption class="cap">05 Mesures de performance</figcaption></figure>
+<figure style="margin:0"><img src="../evidence/01_ingest_s3_upload.jpg"><figcaption class="cap">01 Ingestion et envoi sur S3</figcaption></figure>
+<figure style="margin:0"><img src="../evidence/02_s3_bucket_contents.jpg"><figcaption class="cap">02 Bucket : raw, processed, quality</figcaption></figure>
+<figure style="margin:0"><img src="../evidence/03_pipeline_duckdb.jpg"><figcaption class="cap">03 Pipeline DuckDB et rapport qualité</figcaption></figure>
+<figure style="margin:0"><img src="../evidence/04_verification_polars.jpg"><figcaption class="cap">04 Vérification indépendante (Polars)</figcaption></figure>
+<figure style="margin:0"><img src="../evidence/05_benchmark.jpg"><figcaption class="cap">05 Mesures de performance</figcaption></figure>
 </div>
 </body></html>

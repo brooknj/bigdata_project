@@ -12,7 +12,7 @@
 | Nom | FiveThirtyEight NBA RAPTOR, fichiers *modern* (`modern_RAPTOR_by_player.csv`, `modern_RAPTOR_by_team.csv`) |
 | URL | https://github.com/fivethirtyeight/data/tree/master/nba-raptor |
 | Licence | CC BY 4.0 |
-| Date de téléchargement | 2026-12-12 (fichier `DOWNLOADED_AT` dans `raw/`) |
+| Date de téléchargement | 2026-12-15 (fichier `DOWNLOADED_AT` dans `raw/`) |
 | Taille | 3,15 Mo au total (1,23 Mo + 1,92 Mo), 4 685 + 7 289 lignes |
 
 ## Problématique
@@ -39,3 +39,6 @@ python src/05_figures.py           # figure du rapport
 - **Relancer** : chaque étape est idempotente (écrasement des fichiers S3), on peut relancer n'importe laquelle seule.
 - **Hors cluster** : `LOCAL_ROOT=./local` remplace S3 par un dossier local (copier les deux CSV dans `./local/raw/`).
 - `03_verify.py` renvoie un code de sortie ≠ 0 si un contrôle échoue.
+
+## Preuves
+Captures numérotées dans `evidence/` (liste et commandes : `evidence/README.md`).
