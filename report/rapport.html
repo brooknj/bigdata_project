@@ -47,11 +47,11 @@ code { font-family: "Liberation Mono", monospace; font-size: 9pt; }
 <p><b>Alternatives écartées, d'après nos mesures</b> (même agrégation, médiane de 5 exécutions, service VSCode-python d'Onyxia, 15/12/2026) :</p>
 <table>
 <tr><th>Comparaison</th><th class="n">Temps</th><th>Conclusion</th></tr>
-<tr><td>DuckDB sur CSV brut (S3)</td><td class="n">144,3 ms</td><td rowspan="2">Parquet 6,6× plus rapide à relire et 4,7× plus léger (1,92 Mo → 0,41 Mo). Le CSV reste cantonné à la zone brute.</td></tr>
+<tr><td>DuckDB sur CSV brut (S3)</td><td class="n">143,8 ms</td><td rowspan="2">Parquet 6,6× plus rapide à relire et 4,7× plus léger (1,92 Mo → 0,41 Mo). Le CSV reste cantonné à la zone brute.</td></tr>
 <tr><td>DuckDB sur Parquet (S3)</td><td class="n">21,7 ms</td></tr>
-<tr><td>pandas (CSV local)</td><td class="n">43,2 ms</td><td rowspan="3">Sur du CSV, DuckDB est le plus lent (il analyse le fichier pour deviner le schéma), Polars le plus rapide. À 3 Mo, l'écart reste de l'ordre de 0,1 s. Nous gardons DuckDB pour le traitement : il lit et écrit S3 nativement, le SQL se versionne facilement, et il ne relit ensuite que du Parquet. Polars sert de moteur indépendant pour la vérification.</td></tr>
-<tr><td>Polars (CSV local)</td><td class="n">28,7 ms</td></tr>
-<tr><td>DuckDB (CSV local)</td><td class="n">145,6 ms</td></tr>
+<tr><td>pandas (CSV local)</td><td class="n">35,8 ms</td><td rowspan="3">Sur du CSV, DuckDB est le plus lent (il analyse le fichier pour deviner le schéma), Polars le plus rapide. À 3 Mo, l'écart reste de l'ordre de 0,1 s. Nous gardons DuckDB pour le traitement : il lit et écrit S3 nativement, le SQL se versionne facilement, et il ne relit ensuite que du Parquet. Polars sert de moteur indépendant pour la vérification.</td></tr>
+<tr><td>Polars (CSV local)</td><td class="n">32,4 ms</td></tr>
+<tr><td>DuckDB (CSV local)</td><td class="n">128,7 ms</td></tr>
 </table>
 <p>Nous avons aussi envisagé Trino et Spark. Pour 3 Mo, déployer un coordinateur et des workers coûte bien plus cher que le calcul lui-même. Ces outils ne se justifient qu'à plus grande échelle (section 5).</p>
 
